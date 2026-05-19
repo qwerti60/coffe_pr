@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Коммерческое предложение — сайт и мобильное приложение</title>
+  <style>
+    :root {
+      --ink: #1a1410;
+      --muted: #5c5349;
+      --cream: #faf6f0;
+      --paper: #fffefb;
+      --accent: #6b4423;
+      --accent2: #c17817;
+      --line: #e8dfd2;
+      --success: #2d6a4f;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11pt;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--cream);
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 12mm;
+      padding: 22mm 24mm 20mm;
+      background: var(--paper);
+      box-shadow: 0 4px 40px rgba(26, 20, 16, 0.08);
+      page-break-after: always;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page:last-child { page-break-after: auto; }
+
+    .cover {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(165deg, #2c1810 0%, #4a2c1a 45%, #6b4423 100%);
+      color: #faf6f0;
+      /* одна «логическая» обложка: не дублировать с .page большие поля */
+      padding: 16mm 20mm 14mm;
+      box-sizing: border-box;
+    }
+
+    .cover::before {
+      content: '';
+      position: absolute;
+      top: -20%;
+      right: -15%;
+      width: 70%;
+      height: 70%;
+      background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      font-size: 8pt;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(250,246,240,0.85);
+      border: 1px solid rgba(250,246,240,0.35);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .cover h1 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 26pt;
+      font-weight: 700;
+      line-height: 1.12;
+      margin-top: 5mm;
+      max-width: 100%;
+    }
+
+    .cover-sub {
+      font-size: 11pt;
+      font-weight: 500;
+      opacity: 0.92;
+      margin-top: 6px;
+      max-width: 100%;
+      line-height: 1.4;
+    }
+
+    .cover-meta {
+      font-size: 8.5pt;
+      opacity: 0.85;
+      border-top: 1px solid rgba(250,246,240,0.2);
+      padding-top: 10px;
+      line-height: 1.45;
+      flex-shrink: 0;
+    }
+
+    .cover-top {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-illu {
+      margin: 5mm 0 3mm;
+      display: flex;
+      justify-content: center;
+      flex-shrink: 1;
+    }
+
+    .hero-illu svg {
+      width: 150px;
+      height: auto;
+      max-height: 22mm;
+    }
+
+    h2 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 18pt;
+      color: var(--accent);
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--line);
+    }
+
+    h3 {
+      font-size: 11.5pt;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 16px 0 8px;
+    }
+
+    p { margin-bottom: 10px; color: var(--muted); }
+    p strong { color: var(--ink); }
+
+    ul { margin: 0 0 12px 18px; color: var(--muted); }
+    li { margin-bottom: 6px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 14px 0;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: #fff;
+    }
+
+    .card h3 { margin-top: 0; font-size: 11pt; color: var(--accent); }
+
+    .highlight {
+      background: linear-gradient(120deg, #fff4e0 0%, #faf6f0 100%);
+      border-left: 4px solid var(--accent2);
+      padding: 14px 18px;
+      border-radius: 0 10px 10px 0;
+      margin: 14px 0;
+    }
+
+    .highlight p { color: var(--ink); margin: 0; font-weight: 500; }
+
+    .price-block {
+      text-align: center;
+      padding: 20px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #6b4423, #8b5a2b);
+      color: #fff;
+      margin: 16px 0;
+    }
+
+    .price-block .sum {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 28pt;
+      font-weight: 700;
+    }
+
+    .price-block .note { font-size: 10pt; opacity: 0.9; margin-top: 6px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10pt;
+      margin: 12px 0;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    th {
+      background: #f5efe6;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .weeks { font-weight: 700; color: var(--accent2); white-space: nowrap; }
+
+    .ai-scenario {
+      border: 2px dashed var(--accent2);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin: 16px 0;
+      background: #fffdf8;
+    }
+
+    .ai-scenario .tag {
+      display: inline-block;
+      background: var(--accent2);
+      color: #fff;
+      font-size: 8pt;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .illus-row {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      margin: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .illus-row svg { flex-shrink: 0; }
+
+    .footer-note {
+      font-size: 9pt;
+      color: var(--muted);
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .requisites {
+      font-size: 10pt;
+      line-height: 1.5;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px 18px;
+      background: #fff;
+      margin-top: 14px;
+    }
+
+    .requisites p {
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .requisites p:last-child { margin-bottom: 0; }
+
+    .requisites .label {
+      color: var(--accent);
+      font-weight: 700;
+      display: inline-block;
+      min-width: 7.5em;
+    }
+
+    .payment-terms {
+      margin-top: 14px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: #f5efe6;
+      border: 1px solid var(--line);
+    }
+
+    .payment-terms h3 {
+      margin-top: 0;
+      color: var(--accent);
+    }
+
+    .payment-terms ol {
+      margin: 0 0 0 18px;
+      padding: 0;
+      color: var(--muted);
+    }
+
+    .payment-terms li { margin-bottom: 8px; }
+
+    a { color: var(--accent); }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 0;
+      }
+      body { background: #fff; }
+      .page {
+        margin: 0;
+        box-shadow: none;
+        page-break-after: always;
+      }
+      /* ровно один лист A4, без переноса «хвоста» обложки */
+      .page.cover {
+        width: 210mm;
+        height: 297mm;
+        max-height: 297mm;
+        min-height: 297mm;
+        padding: 14mm 18mm 12mm;
+        overflow: hidden;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+      .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .price-block { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Обложка -->
+  <section class="page cover">
+    <div class="cover-top">
+      <span class="cover-badge">Коммерческое предложение</span>
+      <h1>Сайт и мобильное приложение для производства и реализации кофе</h1>
+      <p class="cover-sub">Удобство для клиентов и партнёров, рост продаж, единый цифровой контур на 12 недель — в рамках согласованного бюджета.</p>
+      <div class="hero-illu" aria-hidden="true">
+        <svg width="200" height="120" viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+          <ellipse cx="100" cy="95" rx="70" ry="12" fill="rgba(255,255,255,0.08)"/>
+          <path d="M55 88c0-25 20-45 45-45s45 20 45 45" stroke="rgba(250,246,240,0.5)" stroke-width="3" fill="none"/>
+          <rect x="72" y="38" width="56" height="52" rx="8" stroke="rgba(250,246,240,0.7)" stroke-width="2.5" fill="rgba(250,246,240,0.12)"/>
+          <path d="M78 50h44M78 60h32" stroke="rgba(250,246,240,0.45)" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="100" cy="72" r="8" fill="#c17817"/>
+          <path d="M128 48h18c8 0 14 6 14 14v8c0 8-6 14-14 14h-18" stroke="rgba(250,246,240,0.6)" stroke-width="2.5" fill="none"/>
+        </svg>
+      </div>
+    </div>
+    <div class="cover-meta">
+      <strong style="color:#fff">Исполнитель:</strong> ИП Иванов Александр Викторович · <a href="tel:+79139142994" style="color:#fff">+7&nbsp;913&nbsp;914‑29‑94</a> · <a href="mailto:admin@qwerti.ru" style="color:#fff">admin@qwerti.ru</a><br />
+      <strong style="color:#fff">Заказчик:</strong> компания в сфере производства и реализации кофе<br />
+      Срок реализации: <strong style="color:#fff">12 недель</strong> · Инвестиции в запуск: <strong style="color:#fff">300&nbsp;000&nbsp;₽</strong><br />
+      Документ носит предварительный характер; состав работ уточняется на этапе брифинга.
+    </div>
+  </section>
+
+  <!-- Выгоды -->
+  <section class="page">
+    <h2>Зачем это бизнесу: выгода и удобство</h2>
+    <div class="illus-row">
+      <svg width="100" height="90" viewBox="0 0 100 90" aria-hidden="true">
+        <rect x="8" y="12" width="52" height="68" rx="6" fill="#f5efe6" stroke="#6b4423" stroke-width="2"/>
+        <rect x="14" y="22" width="40" height="6" rx="2" fill="#c17817" opacity="0.35"/>
+        <rect x="14" y="34" width="32" height="4" rx="1" fill="#5c5349" opacity="0.25"/>
+        <rect x="14" y="44" width="36" height="4" rx="1" fill="#5c5349" opacity="0.25"/>
+        <circle cx="70" cy="58" r="22" fill="#fff" stroke="#6b4423" stroke-width="2"/>
+        <path d="M58 58h24M70 46v24" stroke="#2d6a4f" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <div style="flex:1; min-width:200px;">
+        <p><strong>Один источник правды.</strong> Каталог, цены B2C/B2B, акции и остатки отображаются согласованно на сайте и в приложении — меньше звонков «уточните наличие» и меньше ошибок при заказе.</p>
+        <p><strong>Заказ в пару касаний.</strong> Постоянные клиенты повторяют покупки быстрее: избранное, шаблоны заказа, push о доставке и спецпредложениях.</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Для розницы и конечного покупателя</h3>
+        <ul>
+          <li>Понятная витрина: обжарка, купажи, форматы упаковки, дегустационные наборы.</li>
+          <li>Оплата и доставка/самовывоз — без лишних шагов.</li>
+          <li>Лояльность: бонусы, персональные рекомендации (в т.ч. сценарий ИИ — см. ниже).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Для опта, HoReCa, партнёров</h3>
+        <ul>
+          <li>Личный кабинет: прайс, история заказов, счета, статусы отгрузки.</li>
+          <li>Быстрый повтор заказа и уведомления о поставках.</li>
+          <li>Единая точка контакта вместо разрозненных мессенджеров.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="highlight">
+      <p>Итог: вы экономите время отдела продаж и повышаете конверсию за счёт удобного пути от интереса до оплаты — на любом устройстве.</p>
+    </div>
+
+    <h3>Состав решения</h3>
+    <ul>
+      <li><strong>Сайт</strong> — современная витрина, SEO-готовая структура, интеграция с CRM/почтой/аналитикой (по согласованию).</li>
+      <li><strong>Кроссплатформенное приложение</strong> (iOS + Android из одной кодовой базы) — каталог, корзина, заказы, уведомления, профиль.</li>
+      <li><strong>Единый бэкенд/API</strong> — чтобы данные не расходились между вебом и мобильным клиентом.</li>
+    </ul>
+
+    <p class="footer-note">Технологический стек подбирается под ваши процессы (например, Flutter + Node/PHP + PostgreSQL или аналог) — без «лишней» сложности ради сложности.</p>
+  </section>
+
+  <!-- Сценарий ИИ + сроки + бюджет -->
+  <section class="page">
+    <h2>Сценарий с искусственным интеллектом</h2>
+    <div class="ai-scenario">
+      <span class="tag">1 сценарий в рамках проекта</span>
+      <p style="color:var(--ink); margin:0 0 8px; font-weight:600;">Умный помощник подбора кофе под вкус и контекст</p>
+      <p>Пользователь отвечает на 3–5 коротких вопросов (крепость, кислинка, способ заваривания, молоко/без молока, бюджет) или пишет свободным текстом «ищу что-то мягкое для капучино до 800 ₽». <strong>ИИ формулирует 2–4 персональные рекомендации</strong> из вашего реального каталога с кратким обоснованием и ведёт на карточку товара или в корзину.</p>
+      <p style="margin-top:10px;"><strong>Выгода:</strong> снижение барьера «не разбираюсь в сортах», рост среднего чека за счёт релевантных допродаж, меньше нагрузки на менеджеров по типовым консультациям.</p>
+      <p><strong>Удобство:</strong> работает и на сайте, и в приложении; ответы кэшируются там, где уместно, чтобы не перегружать бюджет на API.</p>
+    </div>
+
+    <div class="illus-row" style="justify-content:center; margin: 18px 0;">
+      <svg width="160" height="70" viewBox="0 0 160 70" aria-hidden="true">
+        <rect x="10" y="15" width="60" height="42" rx="4" fill="#faf6f0" stroke="#6b4423" stroke-width="1.5"/>
+        <rect x="90" y="18" width="38" height="62" rx="6" fill="#faf6f0" stroke="#6b4423" stroke-width="1.5"/>
+        <path d="M70 36h20" stroke="#c17817" stroke-width="3" stroke-linecap="round"/>
+        <path d="M80 30v12" stroke="#c17817" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="109" cy="32" r="3" fill="#2d6a4f"/>
+      </svg>
+    </div>
+
+    <h2>План на 12 недель</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Этап</th>
+          <th>Содержание</th>
+          <th class="weeks">Недели</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1. Брифинг и проектирование</td>
+          <td>Цели, роли (B2C/B2B), карта экранов, прототип ключевых сценариев, согласование ИИ-сценария.</td>
+          <td class="weeks">1–2</td>
+        </tr>
+        <tr>
+          <td>2. Дизайн-система</td>
+          <td>Визуальный стиль под бренд кофе, UI-кит, адаптив под мобильный веб.</td>
+          <td class="weeks">2–4</td>
+        </tr>
+        <tr>
+          <td>3. Сайт: разработка</td>
+          <td>Витрина, каталог, корзина/заявки, контентные страницы, базовая SEO-разметка.</td>
+          <td class="weeks">3–8</td>
+        </tr>
+        <tr>
+          <td>4. Приложение</td>
+          <td>Кроссплатформенный клиент, авторизация, заказы, push-уведомления.</td>
+          <td class="weeks">4–10</td>
+        </tr>
+        <tr>
+          <td>5. ИИ-подбор</td>
+          <td>Интеграция сценария, модерация ответов, связка с каталогом.</td>
+          <td class="weeks">8–11</td>
+        </tr>
+        <tr>
+          <td>6. Запуск</td>
+          <td>Тестирование, обучение команды, публикация в сторах и на домене.</td>
+          <td class="weeks">11–12</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Инвестиции</h2>
+    <div class="price-block">
+      <div class="sum">300&nbsp;000&nbsp;₽</div>
+      <div class="note">фиксированная сумма на запуск веб + мобильное приложение + 1 сценарий ИИ в описанном объёме</div>
+    </div>
+    <p>В стоимость входит проектирование интерфейсов, разработка, базовое наполнение контентом (шаблоны и импорт до согласованного объёма), настройка аналитики, передача исходников и документация по администрированию. Хостинг, лицензии сторонних сервисов, платные API нейросетей и аккаунты App Store и Google Play оплачиваются отдельно по факту — прозрачно и по смете.</p>
+
+    <div class="payment-terms">
+      <h3>Условия оплаты по договору с ИП (50% / 50%)</h3>
+      <p style="margin-bottom:10px; color:var(--muted);">Цена договора — <strong style="color:var(--ink)">300&nbsp;000&nbsp;₽</strong> (триста тысяч рублей 00 копеек). Оплата на расчётный счёт ИП:</p>
+      <ol>
+        <li><strong style="color:var(--ink)">50%</strong> (150&nbsp;000&nbsp;₽) — предоплата в счёт оплаты по договору в срок, установленный договором (обычно не позднее 5 банковских дней с даты подписания договора и выставления счёта исполнителем).</li>
+        <li><strong style="color:var(--ink)">50%</strong> (150&nbsp;000&nbsp;₽) — окончательный платёж в срок, установленный договором, после выполнения работ и подписания сторонами акта сдачи-приёмки оказанных услуг (или иного согласованного акта приёмки результата).</li>
+      </ol>
+      <p style="margin:10px 0 0; font-size:9.5pt; color:var(--muted);">Конкретные сроки платежей, реквизиты счёта и порядок приёмки фиксируются в договоре оказания услуг с индивидуальным предпринимателем.</p>
+    </div>
+  </section>
+
+  <!-- Итог -->
+  <section class="page">
+    <h2>Что вы получаете по итогу 12 недель</h2>
+    <ul>
+      <li><strong>Сайт</strong>, готовый к продвижению и приёму заказов/заявок.</li>
+      <li><strong>Приложение в App Store и Google Play</strong> (при соблюдении требований магазинов и предоставлении аккаунтов разработчика).</li>
+      <li><strong>ИИ-помощник подбора</strong> как конкурентное преимущество «удобно выбрать без экспертизы».</li>
+      <li><strong>Единая логика заказа</strong> — меньше ручной рутины, больше повторных покупок.</li>
+    </ul>
+
+    <h3>Ограничения при указанном бюджете (честно)</h3>
+    <p>300&nbsp;000&nbsp;₽ ориентированы на <strong>MVP уровня production</strong>: ключевые сценарии, без тяжёлых кастомных ERP и без неограниченного числа интеграций. Объём интеграций (1С, склад, платёжные провайдеры) и глубина B2B-кабинета уточняются на встрече; при необходимости этапы выносятся в отдельную фазу.</p>
+
+    <div class="highlight">
+      <p>Готовы обсудить цели, приоритеты и в течение 2 рабочих дней пришлём уточнённую спецификацию и календарный план под ваш бренд. Связь: <strong>+7&nbsp;913&nbsp;914‑29‑94</strong>, <strong>admin@qwerti.ru</strong>, сайт <a href="http://www.app72.ru">www.app72.ru</a>.</p>
+    </div>
+
+    <h2>Исполнитель: реквизиты и контакты</h2>
+    <div class="requisites">
+      <p><span class="label">Наименование</span> ИП Иванов Александр Викторович</p>
+      <p><span class="label">ИНН</span> 540216807580</p>
+      <p><span class="label">ОГРНИП</span> 317547600107660</p>
+      <p><span class="label">Адрес</span> 625007, Тюменская обл., г.&nbsp;Тюмень, ул.&nbsp;Широтная, д.&nbsp;21а</p>
+      <p><span class="label">Телефон</span> <a href="tel:+79139142994">+7&nbsp;913&nbsp;914‑29‑94</a></p>
+      <p><span class="label">E-mail</span> <a href="mailto:admin@qwerti.ru">admin@qwerti.ru</a></p>
+      <p><span class="label">Сайт</span> <a href="http://www.app72.ru">http://www.app72.ru</a></p>
+    </div>
+
+    <p class="footer-note">Документ не является публичной офертой. Окончательные условия, объём работ, сроки и порядок оплаты определяются договором оказания услуг с ИП Ивановым А.&nbsp;В.</p>
+  </section>
+
+</body>
+</html>

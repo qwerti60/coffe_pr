@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Кофе — прототип сайта</title>
+  <meta name="description" content="Прототип витрины: каталог, ИИ-подбор, корзина. Дизайн согласован с мобильным приложением." />
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#">
+      <span class="brand-icon" aria-hidden="true">☕</span>
+      <span>Кофе</span>
+    </a>
+    <nav class="nav-main" aria-label="Основное меню">
+      <a href="#hero">Главная</a>
+      <a href="#catalog">Каталог</a>
+      <a href="#ai">ИИ-подбор</a>
+      <a href="#delivery">Доставка</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="btn-icon" id="btnCart" aria-label="Корзина">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M6 7h15l-1.5 9h-12z" />
+          <path d="M6 7 5 3H2" />
+          <circle cx="9" cy="20" r="1" />
+          <circle cx="18" cy="20" r="1" />
+        </svg>
+        <span class="badge-count" id="cartBadge" data-show="0">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" id="hero">
+      <h1>Обжарка и вкус в одном каталоге</h1>
+      <p>
+        Прототип публичной части сайта (В-01…В-05 ТЗ): УТП, каталог с фильтрами, карточки товаров, корзина и сценарий ИИ — в той же визуальной системе, что и Flutter-приложение.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-filled" href="#catalog">В каталог</a>
+        <a class="btn-outline" href="#ai">ИИ-подбор</a>
+      </div>
+    </section>
+
+    <h2 class="section-title" id="catalog">Каталог</h2>
+    <p class="section-lead">Единый ассортимент с приложением (мок-данные, как в <code>lib/data/mock_data.dart</code>).</p>
+    <div class="chips" id="categoryChips" role="group" aria-label="Категории"></div>
+    <div class="grid-catalog" id="productGrid"></div>
+
+    <h2 class="section-title" id="ai">ИИ-подбор кофе</h2>
+    <p class="section-lead">3–5 вопросов и свободный текст → 2–4 рекомендации из каталога (имитация, разд. 8 ТЗ).</p>
+
+    <div class="panel">
+      <div class="choice-row">
+        <label>Крепость</label>
+        <div class="chips" id="aiStrength"></div>
+      </div>
+      <div class="choice-row">
+        <label>Кислинка</label>
+        <div class="chips" id="aiAcidity"></div>
+      </div>
+      <div class="choice-row">
+        <label>Способ приготовления</label>
+        <div class="chips" id="aiBrew"></div>
+      </div>
+      <div class="choice-row">
+        <label>Молоко</label>
+        <div class="chips" id="aiMilk"></div>
+      </div>
+      <label class="choice-row" for="aiFree">Свободный запрос</label>
+      <textarea class="input" id="aiFree" placeholder="Например: не кислое для утра, до 900 ₽"></textarea>
+      <div style="margin-top: 16px">
+        <button type="button" class="btn-filled" id="btnAiRun">Подобрать</button>
+      </div>
+    </div>
+
+    <div class="ai-results" id="aiResults" data-open="0">
+      <h3 class="section-title" style="margin-top: 8px">Рекомендации</h3>
+      <p class="section-lead" id="aiPrefsEcho"></p>
+      <div id="aiResultsList"></div>
+    </div>
+
+    <h2 class="section-title" id="delivery">Доставка и оплата</h2>
+    <p class="section-lead">
+      Шаблон информационной страницы (В-05): доставка по городу, самовывоз, оплата картой или при получении — финальные формулировки на брифинге.
+    </p>
+
+    <h2 class="section-title" id="contacts">Контакты</h2>
+    <p class="section-lead">Телефон и e-mail подставляются из брифа заказчика.</p>
+  </main>
+
+  <footer class="wrap footer" id="contacts-footer">
+    <p><strong>Прототип</strong> · палитра и карточки как в приложении (<code>#5C3D24</code>, <code>#FAF8F5</code>, скругление 12px).</p>
+    <p>Исходники: папка <code>site/</code> в репозитории проекта.</p>
+  </footer>
+
+  <!-- Product modal -->
+  <div class="modal-overlay" id="productModal" data-open="0" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-visual" id="modalVisual" aria-hidden="true">☕</div>
+      <h2 id="modalTitle"></h2>
+      <div id="modalTags"></div>
+      <p id="modalDesc" style="color: var(--color-on-surface-variant); margin: 0 0 8px"></p>
+      <p class="price" id="modalPrice"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn-filled" id="modalAddCart">В корзину</button>
+        <button type="button" class="btn-outline" id="modalClose">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart drawer -->
+  <div class="cart-drawer-wrap" id="cartWrap" data-cart-open="0">
+    <div class="drawer-overlay" id="cartBackdrop"></div>
+    <aside class="drawer" aria-label="Корзина">
+      <div class="drawer-head">
+        <h2>Корзина</h2>
+        <button type="button" class="btn-icon" id="cartClose" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="drawer-body" id="cartLines"></div>
+      <div class="drawer-foot">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 12px; font-weight: 700">
+          <span>Итого</span>
+          <span id="cartTotal">0 ₽</span>
+        </div>
+        <button type="button" class="btn-filled" style="width: 100%" id="btnCheckout">Оформить заказ</button>
+        <p style="margin: 10px 0 0; font-size: 0.8rem; color: var(--color-on-surface-variant)">
+          Дальнейший шаг checkout — отдельный экран в MVP; здесь заглушка.
+        </p>
+      </div>
+    </aside>
+  </div>
+
+  <script src="assets/site.js" defer></script>
+</body>
+</html>
